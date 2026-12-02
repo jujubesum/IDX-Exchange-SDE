@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PropertyImageCarousel from './PropertyImageCarousel';
-import { formatPrice } from './format';
-import { useFavorites } from './useFavorites';
+import { formatPrice } from '../utils/format';
+import { useFavorites } from '../hooks/useFavorites';
 import './Favorites.css';
 
 export default function PropertyCard({ property }) {

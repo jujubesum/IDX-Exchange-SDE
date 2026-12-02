@@ -1,4 +1,4 @@
-import { formatDate, formatTime } from './format';
+import { formatDate, formatTime } from '../utils/format';
 import './PropertyDetail.css';
  
 // all_data is a JSON string; the remarks live inside it.

@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import Pagination, { getPageNumbers } from './Pagination';
+import Pagination, { getPageNumbers } from './components/Pagination';
  
 //getPageNumbers test
  

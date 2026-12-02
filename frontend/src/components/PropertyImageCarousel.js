@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { getPhotos } from './photos';
+import { getPhotos } from '../utils/photos';
 import './PropertyDetail.css';
  
 // For listing cards. Takes the raw L_Photos value.

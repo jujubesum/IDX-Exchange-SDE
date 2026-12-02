@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { fetchPropertyDetail } from './api/client.js';
-import { formatPrice, humanize } from './format.js';
-import PropertyImageGallery from './PropertyImageGallery';
-import PropertyMap from './PropertyMap';
-import OpenHouses from './OpenHouses';
-import './PropertyDetail.css';
+import { fetchPropertyDetail } from '../api/client.js';
+import { formatPrice, humanize } from '../utils/format.js';
+import PropertyImageGallery from '../components/PropertyImageGallery';
+import PropertyMap from '../components/PropertyMap';
+import OpenHouses from '../components/OpenHouses';
+import '../components/PropertyDetail.css';
  
 function Stat({ label, value }) {
   return (

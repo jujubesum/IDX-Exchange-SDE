@@ -1,10 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ListingsPage from './ListingsPage';
-import { fetchProperties } from './api/client.js';
+import { fetchProperties } from '../api/client.js';
  
-jest.mock('./api/client.js');
-jest.mock('./PropertyCard', () => ({
+jest.mock('../api/client.js');
+jest.mock('../components/PropertyCard', () => ({
   __esModule: true,
   default: ({ property }) =>
     require('react').createElement('div', { 'data-testid': 'card' }, property.L_ListingID),
