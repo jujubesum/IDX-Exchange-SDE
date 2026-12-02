@@ -47,14 +47,14 @@ test('toggling adds and then removes a favorite', async () => {
 });
 
 test('favorites persist across a "refresh" and only a slim snapshot is stored', async () => {
-  const first = renderProbe();
+  const { unmount } = renderProbe();
   await userEvent.click(screen.getByRole('button', { name: 'toggle' }));
 
   const stored = JSON.parse(localStorage.getItem('favorites'));
   expect(stored[0].L_ListingID).toBe('A1');
   expect(stored[0]).not.toHaveProperty('L_Remarks');
 
-  first.unmount();
+  unmount();
   renderProbe(); // new mount, like reloading the page
   expect(screen.getByTestId('fav')).toHaveTextContent('true');
   expect(screen.getByTestId('count')).toHaveTextContent('1');

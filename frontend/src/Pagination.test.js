@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import Pagination, { getPageNumbers } from './Pagination';
+import Pagination, { getPageNumbers } from './components/Pagination';
  
 //getPageNumbers test
  
@@ -130,7 +130,7 @@ describe('Pagination component', () => {
  
     const ellipses = screen.getAllByText('...');
     expect(ellipses).toHaveLength(2);
-    ellipses.forEach((el) => expect(el.closest('button')).toBeNull());
+    expect(screen.queryByRole('button', { name: '...' })).not.toBeInTheDocument();
  
     [1, 4, 5, 6, 24].forEach((n) => {
       expect(screen.getByRole('button', { name: String(n) })).toBeInTheDocument();
