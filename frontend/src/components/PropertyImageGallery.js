@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { getPhotos } from './photos';
+import { getPhotos } from '../utils/photos';
 import './PropertyDetail.css';
  
 // For the detail page. Takes the raw L_Photos value.

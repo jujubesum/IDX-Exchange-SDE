@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import PropertyCard from './PropertyCard';
-import { useFavorites } from './useFavorites';
-import './Favorites.css';
+import PropertyCard from '../components/PropertyCard';
+import { useFavorites } from '../hooks/useFavorites';
+import '../components/Favorites.css';
 
 export default function FavoritesPage() {
   const { favorites, count } = useFavorites();

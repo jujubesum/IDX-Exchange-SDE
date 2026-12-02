@@ -1,12 +1,12 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
-import ListingsPage from './ListingsPage';
-import PropertyDetailPage from './PropertyDetailPage';
-import FavoritesPage from './FavoritesPage';
-import ErrorBoundary from './ErrorBoundary';
-import { FavoritesProvider, useFavorites } from './useFavorites';
+import ListingsPage from './pages/ListingsPage';
+import PropertyDetailPage from './pages/PropertyDetailPage';
+import FavoritesPage from './pages/FavoritesPage';
+import ErrorBoundary from './components/ErrorBoundary';
+import { FavoritesProvider, useFavorites } from './hooks/useFavorites';
 import './App.css';
-import './Favorites.css';
+import './components/Favorites.css';
 
 function NavBar() {
     const { count } = useFavorites();
