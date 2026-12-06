@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'favorites';
 
-// Only keep what a card needs, so localStorage stays small
-// (no L_Remarks, no 100 other columns).
+// Store only what a card renders. A full row has 100+ columns plus a long description
+// and would fill up localStorage quickly.
 const SNAPSHOT_FIELDS = [
   'L_ListingID',
   'L_Photos',
@@ -21,7 +21,9 @@ function toSnapshot(property) {
   return Object.fromEntries(SNAPSHOT_FIELDS.map((key) => [key, property[key] ?? null]));
 }
 
-// Never throws: missing, corrupted or wrong-shaped data becomes []
+// localStorage can be empty, blocked, hand-edited, or hold data from an older version
+// of the app. This runs at startup, so a crash here would take down the whole app.
+// Any problem falls back to an empty list.
 function readStored() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -34,22 +36,26 @@ function readStored() {
 
 const FavoritesContext = createContext(null);
 
-// All components share ONE favorites list through this provider, so the heart
-// on a card, the count in the nav and the Favorites page always agree.
+// One shared provider, so every heart, the nav count and the Favorites page read the
+// same list. If each component kept its own useState copy, they would drift out of sync.
 export function FavoritesProvider({ children }) {
+  // Passing the function (not its result) runs readStored once, on the first render.
   const [favorites, setFavorites] = useState(readStored);
 
+  // Saving after every change in one place beats remembering to save in each handler.
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
     } catch {
-      // storage full or blocked: the app still works for this session
+      // Storage full or disabled (private mode): the app still works for this session.
     }
   }, [favorites]);
 
   const isFavorite = (id) => favorites.some((p) => p.L_ListingID === id);
 
   function toggleFavorite(property) {
+    // The functional form works from the latest list, so quick repeated clicks never
+    // use a stale copy.
     setFavorites((prev) =>
       prev.some((p) => p.L_ListingID === property.L_ListingID)
         ? prev.filter((p) => p.L_ListingID !== property.L_ListingID)
@@ -64,6 +70,7 @@ export function FavoritesProvider({ children }) {
 export function useFavorites() {
   const context = useContext(FavoritesContext);
   if (!context) {
+    // Failing loudly while developing beats quietly returning undefined.
     throw new Error('useFavorites must be used inside <FavoritesProvider>');
   }
   return context;
