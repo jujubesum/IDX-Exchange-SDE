@@ -3,3 +3,9 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { TextEncoder, TextDecoder } from 'util';
+
+// React Router 7 reads TextEncoder when it loads, and the jsdom test
+// environment doesn't provide it. Node's built-in version works.
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
