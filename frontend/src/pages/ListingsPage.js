@@ -51,7 +51,7 @@ export default function ListingsPage() {
                 });
 
                 if (ignore) return;
-                setProperties(data.response);
+                setProperties(data.results);
                 setTotal(data.total);
             } catch (err) {
                 if (!ignore) setError(err.message || "Failed to load properties.");

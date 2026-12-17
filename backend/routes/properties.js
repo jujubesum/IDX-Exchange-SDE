@@ -145,10 +145,9 @@ router.get('/', async (req, res) => {
 
         res.json({
             total: countRows[0].total,
-            message: 'Validation passed.',
             limit,
             offset,
-            response,
+            results: response,
         });
     } catch (dbError) {
         // The real error goes to the server log. The client only gets a generic

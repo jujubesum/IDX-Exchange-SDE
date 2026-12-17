@@ -37,7 +37,7 @@ describe('GET /api/properties', () => {
     expect(res.body.total).toBe(87);
     expect(res.body.limit).toBe(20);
     expect(res.body.offset).toBe(0);
-    expect(res.body.response).toHaveLength(1);
+    expect(res.body.results).toHaveLength(1);
     expect(pool.query.mock.calls[0][1]).toEqual([20, 0]);
   });
 
