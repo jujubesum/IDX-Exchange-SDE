@@ -1,7 +1,7 @@
 export function getPageNumbers(currentPage, totalPages){
     // With this few pages the window below would show nearly all of them anyway,
     // so skip the ellipsis logic.
-    if (totalPages <= 3) {
+    if (totalPages <= 5) {
         return Array.from({ length: totalPages }, (_, i) => i + 1);
     }
 

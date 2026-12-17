@@ -14,7 +14,7 @@ jest.mock('../components/PropertyCard', () => ({
 function setup() {
   window.scrollTo = jest.fn();
   fetchProperties.mockResolvedValue({
-    response: [{ L_ListingID: 'A1' }],
+    results: [{ L_ListingID: 'A1' }],
     total: 100,
   });
   render(<ListingsPage />);
@@ -75,7 +75,7 @@ test('applying new filters resets to page 1', async () => {
  
 test('hides pagination when there is only one page of results', async () => {
   window.scrollTo = jest.fn();
-  fetchProperties.mockResolvedValue({ response: [{ L_ListingID: 'A1' }], total: 5 });
+  fetchProperties.mockResolvedValue({ results: [{ L_ListingID: 'A1' }], total: 5 });
   render(<ListingsPage />);
  
   expect(await screen.findByText('Showing 1-5 of 5 properties')).toBeInTheDocument();
